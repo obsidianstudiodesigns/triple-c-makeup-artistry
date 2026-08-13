@@ -22,11 +22,19 @@ Then visit <http://localhost:5173>.
 ## What's in the folder
 
 ```
-index.html                  the whole page
-assets/css/style.css        design system + all layout
-assets/js/main.js           scroll effects, menu, accordion, booking form
+index.html                  the main page
+terms.html                  Terms & Conditions
+privacy.html                Privacy & POPIA notice
+robots.txt, sitemap.xml
+assets/css/style.css        design system + all layout (all three pages)
+assets/css/fonts.css        self-hosted @font-face rules
+assets/js/main.js           scroll effects, menu, accordion, lightbox, booking form
+assets/js/legal.js          small companion script for the legal pages
+assets/fonts/               woff2 files — no third-party font requests
 assets/video/               hero clips (wide + portrait, mp4 + webm)
-assets/img/                 logo, posters, look-book crops, flyer, favicon
+assets/img/                 logo, posters, flyer, favicon
+assets/img/work/            the 15 client photos, jpg + webp
+Log book/                   original client photos, untouched
 FLyer.jpg, logo.jpg,        original brand files, untouched
 Landing page*.png,
 Landing page video.mp4
@@ -49,7 +57,16 @@ Colour and type were sampled directly from the logo and flyer.
 
 Type: **Cormorant Garamond** (display), **Jost** (UI/body — closest free match to the
 logo's Century Gothic feel), **Parisienne** (script accents, echoing the logo).
-Loaded from Google Fonts; system fallbacks are declared for all three.
+
+The fonts are **self-hosted** in `assets/fonts/`, not loaded from Google. That removes
+the only third-party request the site made — no visitor IP is sent to Google just to
+read the page — which is also what lets the privacy notice say, truthfully, that nothing
+is fetched from another company. It's faster too: 8 woff2 files, ~220 KB, latin and
+latin-ext subsets only (Google serves variable fonts, so all the weights share files).
+
+To regenerate after a font change: fetch the Google CSS with a modern browser
+User-Agent, keep only the `latin` / `latin-ext` `@font-face` blocks, download each
+`woff2` into `assets/fonts/`, and rewrite the `src:` URLs to `../fonts/<file>`.
 
 ---
 
@@ -103,6 +120,44 @@ remove the `e.preventDefault()` in the submit handler in `main.js`.
 
 ---
 
+## The look book
+
+The 15 photos in `assets/img/work/` are the client's real work, from the `Log book`
+folder. They're EXIF-rotated, resized to 1100px on the long edge and shipped as both
+webp and jpg. One of them arrived letterboxed with solid black bars from a phone export;
+those are detected and trimmed by row brightness rather than by a hardcoded crop, so the
+same script survives the next batch.
+
+The grid is CSS multi-column masonry. The photos are a mix of portrait, landscape and
+square, and columns let every one keep its true aspect ratio instead of being cropped
+into a uniform tile. Clicking opens a lightbox with keyboard nav (arrows, Escape), swipe
+on touch, focus trapping and neighbour preloading.
+
+The lightbox picks webp via a **canvas feature test**, not by reading a thumbnail's
+`currentSrc`. The gallery is lazy-loaded, so a thumbnail may not have resolved when the
+first image opens — sniffing it cached the wrong answer for the whole session.
+
+## Legal pages
+
+`terms.html` and `privacy.html` are drafted to match what the site and the business
+actually do, in plain language:
+
+- The privacy notice can state that there are **no cookies, no analytics, no tracking and
+  no third-party requests**, because that is genuinely true — the fonts are self-hosted
+  and the enquiry form never transmits anything on its own.
+- It covers POPIA specifics: responsible party, lawful bases, special personal
+  information (allergies and skin conditions), cross-border transfer via WhatsApp/Meta,
+  retention, data subject rights, children, PAIA, and complaints to the Information
+  Regulator.
+- The terms deliberately **do not invent** deposit amounts, cancellation windows or
+  prices. Everywhere those would appear, the text says they're confirmed in writing at
+  the time of booking. Fill them in once the client confirms their actual policy.
+
+> **These were written in good faith, not by a lawyer.** They're accurate about how the
+> site works and they're a solid starting point, but have someone qualified review them
+> before the business relies on them — particularly the liability and cancellation
+> clauses.
+
 ## Before it goes live
 
 - [ ] **Set the real domain** in the `<link rel="canonical">` and `og:image` tags at the
@@ -110,12 +165,19 @@ remove the `e.preventDefault()` in the submit handler in `main.js`.
 - [ ] **Confirm the FAQ answers** with the client. They're written to be safe — no prices,
       no deposit terms, no turnaround promises — but the wording on travel, trials and
       group bookings should be theirs.
-- [ ] **Add real portfolio photos.** The look-book images are crops of the supplied
-      brand imagery, not client work. Swap `assets/img/look-0*.jpg` for real before/afters
-      when they're available — the grid takes any mix of portrait and landscape.
+- [ ] **Have the legal pages reviewed**, and fill in the real deposit and cancellation
+      terms where `terms.html` currently says "confirmed in writing at the time of booking".
+- [ ] **Confirm photo consent** for the 15 look book images. The privacy notice promises
+      we ask before publishing a recognisable client — that promise needs to be true for
+      the photos already on the page.
+- [ ] **Check the workshop details.** The copy says one-on-one and group sessions with
+      snacks, drinks and a small gift included, per the brief. Minimum/maximum group
+      sizes and pricing aren't stated anywhere and should be confirmed.
 - [ ] **Consider adding reviews.** There's no testimonials section, deliberately: writing
       fake ones onto a live business site isn't something to ship. Once there are real
       ones, the natural home is between the look book and the FAQ.
+- [ ] **Old stock look book images** (`assets/img/look-0*.jpg`) are still in the repo but
+      no longer used on the page. Delete them once you're happy with the real photos.
 
 ---
 

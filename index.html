@@ -20,11 +20,11 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/logo.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero-poster.jpg" media="(min-width:761px)">
 <link rel="preload" as="image" href="assets/img/hero-poster-mobile.jpg" media="(max-width:760px) and (max-aspect-ratio:2/3)">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&family=Parisienne&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/CormorantGaramond-300-normal-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Jost-200-normal-latin.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 
 <script type="application/ld+json">
@@ -39,7 +39,6 @@
   "areaServed": "South Africa",
   "priceRange": "$$",
   "sameAs": [
-    "https://instagram.com/c.c.c.beauty",
     "https://www.facebook.com/profile.php?id=61566033629189"
   ],
   "makesOffer": [
@@ -48,7 +47,8 @@
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Matric farewell makeup and hair" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Photoshoot and editorial makeup" } },
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Special event makeup" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bridal skin preparation" } }
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Bridal skin preparation" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Makeup workshops, one-on-one and group" } }
   ]
 }
 </script>
@@ -68,9 +68,11 @@
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.2"/><path d="M3.5 10h17M8 3.2v3.6M16 3.2v3.6"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.6 4-2 1.4a12.5 12.5 0 0 0 6 6l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
-  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14.6 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.7-1.6h1.5V3.2A20 20 0 0 0 15.5 3c-2.5 0-4.2 1.5-4.2 4.3v2.5H8.5V13h2.8v8h3.3Z"/></symbol>
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16.3A8.2 8.2 0 1 1 8.2 19.4l-4.7 1.1Z"/><path d="M9 8.6c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .6.5l.7 1.7c.1.3 0 .5-.1.6l-.5.6c-.1.2-.2.3-.1.5.5 1 1.4 1.9 2.5 2.4.2.1.4 0 .5-.1l.6-.7c.2-.2.3-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .8-.6 1.5-1.4 1.6-1.9.2-4-1-5.4-2.6-1.2-1.4-1.7-2.9-1.5-4 .1-.6.4-1.1.8-1.2Z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11.5" rx="1.8"/><path d="M2.2 6.2h19.6v3H2.2zM12 6.2v14.3"/><path d="M12 6.2C10.8 4 9.6 3 8.3 3a2.1 2.1 0 0 0 0 4.2h3.7Zm0 0C13.2 4 14.4 3 15.7 3a2.1 2.1 0 0 1 0 4.2H12Z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3.5H3.5V9M15 3.5h5.5V9M9 20.5H3.5V15M15 20.5h5.5V15"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13m0-13l-13 13"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 6C6.5 7.4 5 9.9 5 13.4V18h5.6v-5.6H7.9c0-2 .8-3.4 2.6-4.3L9.5 6Zm9 0c-3 1.4-4.5 3.9-4.5 7.4V18h5.6v-5.6h-2.7c0-2 .8-3.4 2.6-4.3L18.5 6Z" fill="currentColor" stroke="none"/></symbol>
@@ -102,8 +104,9 @@
     <nav class="nav__links" aria-label="Primary">
       <a href="#about"><span>Our Story</span></a>
       <a href="#services"><span>Services</span></a>
-      <a href="#experience"><span>The Experience</span></a>
+      <a href="#workshops"><span>Workshops</span></a>
       <a href="#lookbook"><span>Look Book</span></a>
+      <a href="#experience"><span>Experience</span></a>
       <a href="#faq"><span>FAQ</span></a>
     </nav>
 
@@ -123,16 +126,16 @@
     <nav class="menu__links" aria-label="Mobile">
       <a href="#about"><em>01</em><span>Our Story</span></a>
       <a href="#services"><em>02</em><span>Services</span></a>
-      <a href="#experience"><em>03</em><span>The Experience</span></a>
+      <a href="#workshops"><em>03</em><span>Workshops</span></a>
       <a href="#lookbook"><em>04</em><span>Look Book</span></a>
-      <a href="#faq"><em>05</em><span>FAQ</span></a>
-      <a href="#contact"><em>06</em><span>Book Your Date</span></a>
+      <a href="#experience"><em>05</em><span>The Experience</span></a>
+      <a href="#faq"><em>06</em><span>FAQ</span></a>
+      <a href="#contact"><em>07</em><span>Book Your Date</span></a>
     </nav>
     <div class="menu__foot">
       <a href="tel:+27619933228">061 993 3228</a>
       <a href="mailto:c.c.c.makeupartistry@gmail.com">c.c.c.makeupartistry@gmail.com</a>
       <div class="menu__soc">
-        <a href="https://instagram.com/c.c.c.beauty" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
         <a href="https://www.facebook.com/profile.php?id=61566033629189" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
         <a href="https://wa.me/27619933228" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
       </div>
@@ -209,11 +212,11 @@
   <div class="ribbon__track">
     <div class="ribbon__set">
       <span>Weddings</span><b>✦</b><span>Matric Farewells</span><b>✦</b><span>Photoshoots</span><b>✦</b>
-      <span>Bridal Hair</span><b>✦</b><span>Special Events</span><b>✦</b><span>Skin Prep</span><b>✦</b>
+      <span>Bridal Hair</span><b>✦</b><span>Makeup Workshops</span><b>✦</b><span>Special Events</span><b>✦</b><span>Skin Prep</span><b>✦</b>
     </div>
     <div class="ribbon__set">
       <span>Weddings</span><b>✦</b><span>Matric Farewells</span><b>✦</b><span>Photoshoots</span><b>✦</b>
-      <span>Bridal Hair</span><b>✦</b><span>Special Events</span><b>✦</b><span>Skin Prep</span><b>✦</b>
+      <span>Bridal Hair</span><b>✦</b><span>Makeup Workshops</span><b>✦</b><span>Special Events</span><b>✦</b><span>Skin Prep</span><b>✦</b>
     </div>
   </div>
 </div>
@@ -336,6 +339,70 @@
   </div>
 </section>
 
+<!-- ═══════════════ workshops ═══════════════ -->
+<section class="shop section" id="workshops">
+  <div class="shop__wash" aria-hidden="true"></div>
+  <div class="wrap shop__grid">
+
+    <div class="shop__visual">
+      <figure class="frame frame--soft" data-reveal="mask">
+        <picture>
+          <source srcset="assets/img/work/work-07.webp" type="image/webp">
+          <img src="assets/img/work/work-07.jpg" alt="A client with freshly finished soft glam makeup after a session"
+               width="825" height="1100" loading="lazy" data-parallax="-6">
+        </picture>
+      </figure>
+      <figure class="frame frame--pill" data-reveal="mask" style="--d:.2s">
+        <picture>
+          <source srcset="assets/img/work/work-06.webp" type="image/webp">
+          <img src="assets/img/work/work-06.jpg" alt="A bridal party in matching robes with their hair and makeup finished"
+               width="1100" height="825" loading="lazy" data-parallax="8">
+        </picture>
+      </figure>
+    </div>
+
+    <div class="shop__copy">
+      <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span>Something a little different</p>
+      <h2 class="h2" data-reveal="up" style="--d:.08s">
+        Makeup workshops,<br><span class="script">just for the fun of it</span>
+      </h2>
+      <div class="rule" data-reveal="up" style="--d:.14s"><i></i><svg><use href="#i-sparkle"/></svg><i></i></div>
+
+      <p class="lead" data-reveal="up" style="--d:.2s">
+        Come and learn your own face. We'll show you what actually suits you, why it
+        works, and how to do it again on a Tuesday morning without us.
+      </p>
+      <p data-reveal="up" style="--d:.26s">
+        Book a one-on-one for something completely personal, or bring your people and
+        make an afternoon of it — birthdays, bridal parties, a mother and daughter, or
+        a group of friends who just fancy it.
+      </p>
+
+      <ul class="shop__list">
+        <li data-reveal="up" style="--d:.3s">
+          <span class="shop__ic"><svg><use href="#i-brush"/></svg></span>
+          <div><h3>One-on-one</h3><p>Entirely about your face, your skin and the looks you actually want to wear.</p></div>
+        </li>
+        <li data-reveal="up" style="--d:.36s">
+          <span class="shop__ic"><svg><use href="#i-sparkle"/></svg></span>
+          <div><h3>Group sessions</h3><p>Friends, family or a bridal party — everyone learning together, at your pace.</p></div>
+        </li>
+        <li data-reveal="up" style="--d:.42s">
+          <span class="shop__ic"><svg><use href="#i-gift"/></svg></span>
+          <div><h3>Snacks, drinks &amp; a little gift</h3><p>All included. You come, we handle the rest, and you leave with something to take home.</p></div>
+        </li>
+      </ul>
+
+      <div class="shop__cta" data-reveal="up" style="--d:.48s">
+        <a class="btn" href="#contact" data-magnetic><span>Book a workshop</span><svg class="btn__i"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="https://wa.me/27619933228?text=Hi%20Triple%20C%20Makeup%20Artistry!%20I%27d%20like%20to%20ask%20about%20your%20makeup%20workshops." target="_blank" rel="noopener" data-magnetic>
+          <svg class="btn__i btn__i--l"><use href="#i-whatsapp"/></svg><span>Ask about dates</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════ pillars ═══════════════ -->
 <section class="pillars">
   <div class="wrap pillars__grid">
@@ -432,35 +499,131 @@
       <div class="rule rule--c" data-reveal="up" style="--d:.14s"><i></i><svg><use href="#i-sparkle"/></svg><i></i></div>
     </header>
 
-    <div class="mosaic">
-      <figure class="tile tile--tall" data-reveal="mask">
-        <img src="assets/img/look-01.jpg" alt="Soft glam bridal makeup with a rose-gold blush" width="810" height="1080" loading="lazy" data-parallax="-5">
-        <figcaption>Soft glam</figcaption>
-      </figure>
-      <figure class="tile" data-reveal="mask" style="--d:.1s">
-        <img src="assets/img/look-02.jpg" alt="Rose-gold brush kit laid out" width="1000" height="554" loading="lazy" data-parallax="4">
-        <figcaption>The kit</figcaption>
-      </figure>
-      <figure class="tile tile--tall" data-reveal="mask" style="--d:.2s">
-        <img src="assets/img/look-03.jpg" alt="Shimmering eyeshadow being blended" width="810" height="1080" loading="lazy" data-parallax="-7">
-        <figcaption>Shimmer eye</figcaption>
-      </figure>
-      <figure class="tile" data-reveal="mask" style="--d:.06s">
-        <img src="assets/img/look-06.jpg" alt="Bridal updo with bokeh lights behind" width="1000" height="560" loading="lazy" data-parallax="5">
-        <figcaption>Bridal updo</figcaption>
-      </figure>
-      <figure class="tile tile--wide" data-reveal="mask" style="--d:.16s">
-        <img src="assets/img/look-05.jpg" alt="Rose-gold tools against a blush backdrop" width="860" height="1080" loading="lazy" data-parallax="-4">
-        <figcaption>Rose gold</figcaption>
-      </figure>
+    <div class="gallery" data-gallery>
+      <button class="shot" type="button" data-lightbox="1" aria-label="Open image 1 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-01.webp" type="image/webp">
+          <img src="assets/img/work/work-01.jpg" alt="Bride in a lace robe with soft, luminous bridal makeup and a loose updo" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="2" aria-label="Open image 2 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-02.webp" type="image/webp">
+          <img src="assets/img/work/work-02.jpg" alt="Bold glam makeup with a smoked eye and warm bronze tones" width="605" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="3" aria-label="Open image 3 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-03.webp" type="image/webp">
+          <img src="assets/img/work/work-03.jpg" alt="Bridal hair from behind — dark waves dressed with a gold leaf hairpiece" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="4" aria-label="Open image 4 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-04.webp" type="image/webp">
+          <img src="assets/img/work/work-04.jpg" alt="Client outdoors in a black dress with long waves and event makeup" width="761" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="5" aria-label="Open image 5 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-05.webp" type="image/webp">
+          <img src="assets/img/work/work-05.jpg" alt="Side profile showing a blended smoky eye and sculpted brow" width="619" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="6" aria-label="Open image 6 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-06.webp" type="image/webp">
+          <img src="assets/img/work/work-06.jpg" alt="A bridal party in matching satin robes, hair finished and ready" width="1100" height="825" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="7" aria-label="Open image 7 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-07.webp" type="image/webp">
+          <img src="assets/img/work/work-07.jpg" alt="Bride in a white satin robe with a soft updo and glowing makeup" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="8" aria-label="Open image 8 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-08.webp" type="image/webp">
+          <img src="assets/img/work/work-08.jpg" alt="Half-up bridal hair in caramel waves with a jewelled clip" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="9" aria-label="Open image 9 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-09.webp" type="image/webp">
+          <img src="assets/img/work/work-09.jpg" alt="Glam makeup with a lifted eye and defined brow" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="10" aria-label="Open image 10 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-10.webp" type="image/webp">
+          <img src="assets/img/work/work-10.jpg" alt="Bridal updo from behind, pinned with pearl detailing" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="11" aria-label="Open image 11 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-11.webp" type="image/webp">
+          <img src="assets/img/work/work-11.jpg" alt="Soft glam with a warm neutral eye and gold hoop earrings" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="12" aria-label="Open image 12 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-12.webp" type="image/webp">
+          <img src="assets/img/work/work-12.jpg" alt="Client outdoors with long natural waves and fresh, light makeup" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="13" aria-label="Open image 13 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-13.webp" type="image/webp">
+          <img src="assets/img/work/work-13.jpg" alt="Editorial look — deep eye makeup with a dark polo neck" width="565" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="14" aria-label="Open image 14 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-14.webp" type="image/webp">
+          <img src="assets/img/work/work-14.jpg" alt="Bride in white satin with a soft shimmer eye, eyes closed" width="480" height="962" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-lightbox="15" aria-label="Open image 15 of 15">
+        <picture>
+          <source srcset="assets/img/work/work-15.webp" type="image/webp">
+          <img src="assets/img/work/work-15.jpg" alt="A collage of Triple C Makeup Artistry looks" width="1080" height="1080" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
     </div>
 
     <div class="look__cta" data-reveal="up">
-      <p>Our newest work lives on Instagram — come and have a look.</p>
-      <a class="btn" href="https://instagram.com/c.c.c.beauty" target="_blank" rel="noopener" data-magnetic>
-        <svg class="btn__i btn__i--l"><use href="#i-instagram"/></svg><span>@c.c.c.beauty</span>
+      <p>Our newest work lives on Facebook — come and have a look.</p>
+      <a class="btn" href="https://www.facebook.com/profile.php?id=61566033629189" target="_blank" rel="noopener" data-magnetic>
+        <svg class="btn__i btn__i--l"><use href="#i-facebook"/></svg><span>Follow on Facebook</span>
       </a>
     </div>
+  </div>
+
+  <!-- lightbox -->
+  <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Look book image viewer" hidden>
+    <button class="lb__close" type="button" data-lb-close aria-label="Close viewer"><svg><use href="#i-close"/></svg></button>
+    <button class="lb__nav lb__nav--prev" type="button" data-lb-prev aria-label="Previous image"><svg><use href="#i-arrow"/></svg></button>
+    <button class="lb__nav lb__nav--next" type="button" data-lb-next aria-label="Next image"><svg><use href="#i-arrow"/></svg></button>
+    <figure class="lb__stage">
+      <img class="lb__img" id="lbImg" alt="">
+      <figcaption class="lb__cap"><span id="lbCount"></span><em id="lbAlt"></em></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -538,11 +701,6 @@
           <a class="contact__v contact__v--sm" href="mailto:c.c.c.makeupartistry@gmail.com">c.c.c.makeupartistry@gmail.com</a>
         </li>
         <li data-reveal="up" style="--d:.32s">
-          <span class="contact__ic"><svg><use href="#i-instagram"/></svg></span>
-          <span class="contact__k">Instagram</span>
-          <a class="contact__v" href="https://instagram.com/c.c.c.beauty" target="_blank" rel="noopener">@c.c.c.beauty</a>
-        </li>
-        <li data-reveal="up" style="--d:.38s">
           <span class="contact__ic"><svg><use href="#i-facebook"/></svg></span>
           <span class="contact__k">Facebook</span>
           <a class="contact__v" href="https://www.facebook.com/profile.php?id=61566033629189" target="_blank" rel="noopener">Triple C Makeup Artistry</a>
@@ -585,6 +743,8 @@
               <option>Matric farewell</option>
               <option>Photoshoot / editorial</option>
               <option>Special event</option>
+              <option>Makeup workshop — one-on-one</option>
+              <option>Makeup workshop — group</option>
               <option>Skin prep only</option>
               <option>Something else</option>
             </select>
@@ -656,9 +816,9 @@
       <p class="foot__sub">Makeup Artistry</p>
       <p class="foot__blurb">A mother-and-daughter team specialising in beauty and styling services — dedicated to making your occasion unforgettable.</p>
       <div class="foot__soc">
-        <a href="https://instagram.com/c.c.c.beauty" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
         <a href="https://www.facebook.com/profile.php?id=61566033629189" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
         <a href="https://wa.me/27619933228" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
+        <a href="mailto:c.c.c.makeupartistry@gmail.com" aria-label="Email"><svg><use href="#i-mail"/></svg></a>
       </div>
     </div>
 
@@ -666,8 +826,9 @@
       <h4>Explore</h4>
       <a href="#about">Our Story</a>
       <a href="#services">Services</a>
-      <a href="#experience">The Experience</a>
+      <a href="#workshops">Workshops</a>
       <a href="#lookbook">Look Book</a>
+      <a href="#experience">The Experience</a>
       <a href="#faq">FAQ</a>
     </nav>
 
@@ -677,6 +838,7 @@
       <span>Bridal hair</span>
       <span>Matric farewells</span>
       <span>Photoshoots</span>
+      <span>Makeup workshops</span>
       <span>Special events</span>
     </div>
 
@@ -684,13 +846,29 @@
       <h4>Get in touch</h4>
       <a href="tel:+27619933228">061 993 3228</a>
       <a href="mailto:c.c.c.makeupartistry@gmail.com">c.c.c.makeupartistry@gmail.com</a>
-      <a href="https://instagram.com/c.c.c.beauty" target="_blank" rel="noopener">@c.c.c.beauty</a>
+      <a href="https://www.facebook.com/profile.php?id=61566033629189" target="_blank" rel="noopener">Find us on Facebook</a>
+      <h4 class="foot__h4--gap">Legal</h4>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="privacy.html">Privacy &amp; POPIA</a>
     </div>
   </div>
 
   <div class="wrap foot__bar">
     <p>&copy; <span id="yr">2026</span> Triple C Makeup Artistry. All rights reserved.</p>
     <p class="foot__tag">Makeup &amp; hair for weddings · matric farewells · photoshoots · any event</p>
+  </div>
+
+  <div class="credit">
+    <div class="wrap credit__in">
+      <span class="credit__line" aria-hidden="true"></span>
+      <p>
+        Designed &amp; built by
+        <a href="https://www.obsidianstudiodesigns.co.za" target="_blank" rel="noopener">
+          <span>Obsidian Studio Designs</span>
+        </a>
+      </p>
+      <span class="credit__line" aria-hidden="true"></span>
+    </div>
   </div>
 </footer>
 

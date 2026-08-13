@@ -64,7 +64,10 @@
      get stuck, and revealed nodes drop out of the list.
      --------------------------------------------------------- */
   (function reveal() {
-    var pending = $$('[data-reveal], [data-split]');
+    // stagger the gallery down each masonry column
+    $$('.shot').forEach(function (el, i) { el.style.setProperty('--d', (i % 4) * 0.07 + 's'); });
+
+    var pending = $$('[data-reveal], [data-split], .shot');
     if (reduced) {
       pending.forEach(function (el) { el.classList.add('is-in'); });
       return;
@@ -394,6 +397,109 @@
     doc.addEventListener('visibilitychange', function () {
       if (doc.hidden) v.pause(); else nudge();
     });
+  })();
+
+  /* ---------------------------------------------------------
+     Look book lightbox
+     --------------------------------------------------------- */
+  (function lightbox() {
+    var box = $('#lightbox');
+    var shots = $$('.shot');
+    if (!box || !shots.length) return;
+
+    var imgEl = $('#lbImg');
+    var countEl = $('#lbCount');
+    var altEl = $('#lbAlt');
+    var opener = null;
+    var index = 0;
+
+    var slides = shots.map(function (s) {
+      var img = $('img', s);
+      var webp = $('source', s);
+      return { jpg: img.getAttribute('src'), webp: webp ? webp.getAttribute('srcset') : null, alt: img.alt };
+    });
+
+    /* Feature-test webp directly rather than sniffing a thumbnail's currentSrc —
+       the gallery is lazy-loaded, so a thumbnail may not have resolved yet and we
+       would cache the wrong answer for the rest of the session. */
+    var useWebp = (function () {
+      var c = doc.createElement('canvas');
+      if (!c.getContext || !c.getContext('2d')) return false;
+      return c.toDataURL('image/webp').indexOf('data:image/webp') === 0;
+    })();
+
+    function pick(s) { return (useWebp && s.webp) ? s.webp : s.jpg; }
+
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      var s = slides[index];
+      box.classList.remove('is-ready');
+      var pre = new Image();
+      pre.onload = pre.onerror = function () { box.classList.add('is-ready'); };
+      imgEl.onerror = function () { imgEl.onerror = null; imgEl.src = s.jpg; };
+      imgEl.src = pick(s);
+      imgEl.alt = s.alt;
+      pre.src = imgEl.src;
+      countEl.textContent = (index + 1) + ' / ' + slides.length;
+      altEl.textContent = s.alt;
+      // warm the neighbours so arrow-keying feels instant
+      [index + 1, index - 1].forEach(function (n) {
+        var q = new Image();
+        q.src = pick(slides[(n + slides.length) % slides.length]);
+      });
+    }
+
+    function open(i, trigger) {
+      opener = trigger || null;
+      box.hidden = false;
+      void box.offsetWidth;
+      box.classList.add('is-open');
+      doc.body.classList.add('is-locked');
+      show(i);
+      $('[data-lb-close]', box).focus();
+    }
+
+    function close() {
+      box.classList.remove('is-open', 'is-ready');
+      doc.body.classList.remove('is-locked');
+      window.setTimeout(function () {
+        if (!box.classList.contains('is-open')) { box.hidden = true; imgEl.removeAttribute('src'); }
+      }, 420);
+      if (opener) opener.focus();
+    }
+
+    shots.forEach(function (s, i) {
+      s.addEventListener('click', function () { open(i, s); });
+    });
+    $('[data-lb-close]', box).addEventListener('click', close);
+    $('[data-lb-prev]', box).addEventListener('click', function () { show(index - 1); });
+    $('[data-lb-next]', box).addEventListener('click', function () { show(index + 1); });
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target === $('.lb__stage', box)) close();
+    });
+
+    doc.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'ArrowLeft') { show(index - 1); return; }
+      if (e.key === 'ArrowRight') { show(index + 1); return; }
+      if (e.key !== 'Tab') return;
+      // keep focus inside the dialog
+      var focusable = $$('button', box);
+      var first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // swipe on touch
+    var x0 = null;
+    box.addEventListener('touchstart', function (e) { x0 = e.changedTouches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 45) show(index + (dx < 0 ? 1 : -1));
+      x0 = null;
+    }, { passive: true });
   })();
 
   /* ---------------------------------------------------------
