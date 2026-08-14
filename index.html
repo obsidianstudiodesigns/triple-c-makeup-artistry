@@ -227,11 +227,18 @@
 
     <div class="about__visual">
       <figure class="frame" data-reveal="mask">
-        <img src="assets/img/about-portrait.jpg" alt="Soft, luminous bridal makeup being applied"
-             width="900" height="1200" loading="lazy" data-parallax="-6">
+        <picture>
+          <source srcset="assets/img/about-portrait.webp" type="image/webp">
+          <img src="assets/img/about-portrait.jpg" alt="A warmly lit portrait — hair and makeup by Triple C Makeup Artistry"
+               width="900" height="1200" loading="lazy" data-parallax="-6">
+        </picture>
       </figure>
       <figure class="frame frame--float" data-reveal="mask" style="--d:.25s">
-        <img src="assets/img/look-04.jpg" alt="Rose-gold brushes and blush" width="900" height="900" loading="lazy" data-parallax="9">
+        <picture>
+          <source srcset="assets/img/work/work-08.webp" type="image/webp">
+          <img src="assets/img/work/work-08.jpg" alt="Half-up bridal hair in caramel waves with a jewelled clip"
+               width="825" height="1100" loading="lazy" data-parallax="9">
+        </picture>
       </figure>
       <span class="about__seal" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="cpath" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
@@ -342,63 +349,88 @@
 <!-- ═══════════════ workshops ═══════════════ -->
 <section class="shop section" id="workshops">
   <div class="shop__wash" aria-hidden="true"></div>
-  <div class="wrap shop__grid">
+  <div class="wrap">
 
-    <div class="shop__visual">
-      <figure class="frame frame--soft" data-reveal="mask">
-        <picture>
-          <source srcset="assets/img/work/work-07.webp" type="image/webp">
-          <img src="assets/img/work/work-07.jpg" alt="A client with freshly finished soft glam makeup after a session"
-               width="825" height="1100" loading="lazy" data-parallax="-6">
-        </picture>
-      </figure>
-      <figure class="frame frame--pill" data-reveal="mask" style="--d:.2s">
-        <picture>
-          <source srcset="assets/img/work/work-06.webp" type="image/webp">
-          <img src="assets/img/work/work-06.jpg" alt="A bridal party in matching robes with their hair and makeup finished"
-               width="1100" height="825" loading="lazy" data-parallax="8">
-        </picture>
-      </figure>
-    </div>
-
-    <div class="shop__copy">
+    <header class="s-head">
       <p class="eyebrow" data-reveal="up"><span class="eyebrow__dot"></span>Something a little different</p>
-      <h2 class="h2" data-reveal="up" style="--d:.08s">
+      <h2 class="h2 h2--c" data-reveal="up" style="--d:.08s">
         Makeup workshops,<br><span class="script">just for the fun of it</span>
       </h2>
-      <div class="rule" data-reveal="up" style="--d:.14s"><i></i><svg><use href="#i-sparkle"/></svg><i></i></div>
-
-      <p class="lead" data-reveal="up" style="--d:.2s">
-        Come and learn your own face. We'll show you what actually suits you, why it
-        works, and how to do it again on a Tuesday morning without us.
+      <div class="rule rule--c" data-reveal="up" style="--d:.14s"><i></i><svg><use href="#i-sparkle"/></svg><i></i></div>
+      <p class="lead lead--c" data-reveal="up" style="--d:.2s">
+        Come and learn your own face. We'll show you what actually suits you, why it works,
+        and how to do it again on a Tuesday morning without us — over snacks, a drink and
+        very good company.
       </p>
-      <p data-reveal="up" style="--d:.26s">
-        Book a one-on-one for something completely personal, or bring your people and
-        make an afternoon of it — birthdays, bridal parties, a mother and daughter, or
-        a group of friends who just fancy it.
-      </p>
+    </header>
 
-      <ul class="shop__list">
-        <li data-reveal="up" style="--d:.3s">
-          <span class="shop__ic"><svg><use href="#i-brush"/></svg></span>
-          <div><h3>One-on-one</h3><p>Entirely about your face, your skin and the looks you actually want to wear.</p></div>
-        </li>
-        <li data-reveal="up" style="--d:.36s">
-          <span class="shop__ic"><svg><use href="#i-sparkle"/></svg></span>
-          <div><h3>Group sessions</h3><p>Friends, family or a bridal party — everyone learning together, at your pace.</p></div>
-        </li>
-        <li data-reveal="up" style="--d:.42s">
-          <span class="shop__ic"><svg><use href="#i-gift"/></svg></span>
-          <div><h3>Snacks, drinks &amp; a little gift</h3><p>All included. You come, we handle the rest, and you leave with something to take home.</p></div>
-        </li>
-      </ul>
+    <div class="collage">
+        <figure class="col__t col__t--a" data-reveal="mask" style="--d:0.0s">
+          <picture>
+            <source srcset="assets/img/shop/shop-01.webp" type="image/webp">
+            <img src="assets/img/shop/shop-01.jpg" alt="Guests gathered around a table of makeup products during a workshop" width="825" height="1100" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="col__t col__t--b" data-reveal="mask" style="--d:0.08s">
+          <picture>
+            <source srcset="assets/img/shop/shop-02.webp" type="image/webp">
+            <img src="assets/img/shop/shop-02.jpg" alt="A group of workshop guests together after their session" width="1100" height="825" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="col__t col__t--c" data-reveal="mask" style="--d:0.16s">
+          <picture>
+            <source srcset="assets/img/shop/shop-03.webp" type="image/webp">
+            <img src="assets/img/shop/shop-03.jpg" alt="A savoury snack platter laid out for workshop guests" width="825" height="1100" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="col__t col__t--d" data-reveal="mask" style="--d:0.24s">
+          <picture>
+            <source srcset="assets/img/shop/shop-04.webp" type="image/webp">
+            <img src="assets/img/shop/shop-04.jpg" alt="A sweet platter with pastries and fresh strawberries" width="825" height="1100" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="col__t col__t--e" data-reveal="mask" style="--d:0.32s">
+          <picture>
+            <source srcset="assets/img/shop/shop-05.webp" type="image/webp">
+            <img src="assets/img/shop/shop-05.jpg" alt="The makeup station set up with a ring light and products" width="825" height="1100" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <figure class="col__t col__t--f" data-reveal="mask" style="--d:0.4s">
+          <picture>
+            <source srcset="assets/img/shop/shop-06.webp" type="image/webp">
+            <img src="assets/img/shop/shop-06.jpg" alt="Gift bags and glasses ready on the table for guests" width="825" height="1100" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+      <span class="collage__seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="wpath" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+        <text><textPath href="#wpath">Workshops · Snacks · Drinks · Little gifts · </textPath></text></svg>
+        <svg class="collage__seal-i"><use href="#i-gift"/></svg>
+      </span>
+    </div>
 
-      <div class="shop__cta" data-reveal="up" style="--d:.48s">
-        <a class="btn" href="#contact" data-magnetic><span>Book a workshop</span><svg class="btn__i"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="https://wa.me/27619933228?text=Hi%20Triple%20C%20Makeup%20Artistry!%20I%27d%20like%20to%20ask%20about%20your%20makeup%20workshops." target="_blank" rel="noopener" data-magnetic>
-          <svg class="btn__i btn__i--l"><use href="#i-whatsapp"/></svg><span>Ask about dates</span>
-        </a>
-      </div>
+    <div class="shop__facts">
+      <article data-reveal="up">
+        <span class="shop__ic"><svg><use href="#i-brush"/></svg></span>
+        <h3>One-on-one</h3>
+        <p>Entirely about your face, your skin and the looks you actually want to wear.</p>
+      </article>
+      <article data-reveal="up" style="--d:.1s">
+        <span class="shop__ic"><svg><use href="#i-sparkle"/></svg></span>
+        <h3>Group sessions</h3>
+        <p>Friends, family, a bridal party or a birthday — everyone learning together, at your pace.</p>
+      </article>
+      <article data-reveal="up" style="--d:.2s">
+        <span class="shop__ic"><svg><use href="#i-gift"/></svg></span>
+        <h3>Snacks, drinks &amp; a little gift</h3>
+        <p>All included. You come, we handle the rest, and you leave with something to take home.</p>
+      </article>
+    </div>
+
+    <div class="shop__cta" data-reveal="up">
+      <a class="btn" href="#contact" data-magnetic><span>Book a workshop</span><svg class="btn__i"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost" href="https://wa.me/27619933228?text=Hi%20Triple%20C%20Makeup%20Artistry!%20I%27d%20like%20to%20ask%20about%20your%20makeup%20workshops." target="_blank" rel="noopener" data-magnetic>
+        <svg class="btn__i btn__i--l"><use href="#i-whatsapp"/></svg><span>Ask about dates</span>
+      </a>
     </div>
   </div>
 </section>
@@ -499,106 +531,166 @@
       <div class="rule rule--c" data-reveal="up" style="--d:.14s"><i></i><svg><use href="#i-sparkle"/></svg><i></i></div>
     </header>
 
+    <div class="filters" data-filters data-reveal="up">
+      <button type="button" class="filters__b is-on" data-filter="all">Everything <em>22</em></button>
+      <button type="button" class="filters__b" data-filter="makeup">Makeup <em>15</em></button>
+      <button type="button" class="filters__b" data-filter="hair">Hair <em>7</em></button>
+      <button type="button" class="filters__b" data-filter="beforeafter">Before &amp; After <em>4</em></button>
+    </div>
+
     <div class="gallery" data-gallery>
-      <button class="shot" type="button" data-lightbox="1" aria-label="Open image 1 of 15">
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="1" aria-label="Open image 1 of 22">
         <picture>
           <source srcset="assets/img/work/work-01.webp" type="image/webp">
           <img src="assets/img/work/work-01.jpg" alt="Bride in a lace robe with soft, luminous bridal makeup and a loose updo" width="825" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="2" aria-label="Open image 2 of 15">
+      <button class="shot" type="button" data-cat="hair" data-lightbox="2" aria-label="Open image 2 of 22">
+        <picture>
+          <source srcset="assets/img/work/hair-01.webp" type="image/webp">
+          <img src="assets/img/work/hair-01.jpg" alt="Half-up bridal hair in soft curls with a jewelled hairpiece" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="3" aria-label="Open image 3 of 22">
         <picture>
           <source srcset="assets/img/work/work-02.webp" type="image/webp">
           <img src="assets/img/work/work-02.jpg" alt="Bold glam makeup with a smoked eye and warm bronze tones" width="605" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="3" aria-label="Open image 3 of 15">
+      <button class="shot" type="button" data-cat="hair" data-lightbox="4" aria-label="Open image 4 of 22">
         <picture>
           <source srcset="assets/img/work/work-03.webp" type="image/webp">
           <img src="assets/img/work/work-03.jpg" alt="Bridal hair from behind — dark waves dressed with a gold leaf hairpiece" width="825" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="4" aria-label="Open image 4 of 15">
+      <button class="shot" type="button" data-cat="makeup beforeafter" data-lightbox="5" aria-label="Open image 5 of 22">
+        <picture>
+          <source srcset="assets/img/work/ba-01.webp" type="image/webp">
+          <img src="assets/img/work/ba-01.jpg" alt="Before and after — a bright, natural glam finish" width="1200" height="1068" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__badge">Before &amp; After</span>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="6" aria-label="Open image 6 of 22">
         <picture>
           <source srcset="assets/img/work/work-04.webp" type="image/webp">
           <img src="assets/img/work/work-04.jpg" alt="Client outdoors in a black dress with long waves and event makeup" width="761" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="5" aria-label="Open image 5 of 15">
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="7" aria-label="Open image 7 of 22">
         <picture>
           <source srcset="assets/img/work/work-05.webp" type="image/webp">
           <img src="assets/img/work/work-05.jpg" alt="Side profile showing a blended smoky eye and sculpted brow" width="619" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="6" aria-label="Open image 6 of 15">
+      <button class="shot" type="button" data-cat="hair" data-lightbox="8" aria-label="Open image 8 of 22">
+        <picture>
+          <source srcset="assets/img/work/hair-02.webp" type="image/webp">
+          <img src="assets/img/work/hair-02.jpg" alt="Long curled hair styled into a soft cascade" width="825" height="1100" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-cat="hair" data-lightbox="9" aria-label="Open image 9 of 22">
         <picture>
           <source srcset="assets/img/work/work-06.webp" type="image/webp">
           <img src="assets/img/work/work-06.jpg" alt="A bridal party in matching satin robes, hair finished and ready" width="1100" height="825" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="7" aria-label="Open image 7 of 15">
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="10" aria-label="Open image 10 of 22">
         <picture>
           <source srcset="assets/img/work/work-07.webp" type="image/webp">
           <img src="assets/img/work/work-07.jpg" alt="Bride in a white satin robe with a soft updo and glowing makeup" width="825" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="8" aria-label="Open image 8 of 15">
+      <button class="shot" type="button" data-cat="makeup beforeafter" data-lightbox="11" aria-label="Open image 11 of 22">
+        <picture>
+          <source srcset="assets/img/work/ba-02.webp" type="image/webp">
+          <img src="assets/img/work/ba-02.jpg" alt="Before and after — soft pink-toned glam with a defined eye" width="1200" height="1062" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__badge">Before &amp; After</span>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-cat="hair" data-lightbox="12" aria-label="Open image 12 of 22">
         <picture>
           <source srcset="assets/img/work/work-08.webp" type="image/webp">
           <img src="assets/img/work/work-08.jpg" alt="Half-up bridal hair in caramel waves with a jewelled clip" width="825" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="9" aria-label="Open image 9 of 15">
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="13" aria-label="Open image 13 of 22">
         <picture>
           <source srcset="assets/img/work/work-09.webp" type="image/webp">
           <img src="assets/img/work/work-09.jpg" alt="Glam makeup with a lifted eye and defined brow" width="825" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="10" aria-label="Open image 10 of 15">
+      <button class="shot" type="button" data-cat="hair" data-lightbox="14" aria-label="Open image 14 of 22">
+        <picture>
+          <source srcset="assets/img/work/hair-03.webp" type="image/webp">
+          <img src="assets/img/work/hair-03.jpg" alt="Loose waves finished with a delicate tiara, photographed outdoors" width="752" height="1020" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-cat="hair" data-lightbox="15" aria-label="Open image 15 of 22">
         <picture>
           <source srcset="assets/img/work/work-10.webp" type="image/webp">
           <img src="assets/img/work/work-10.jpg" alt="Bridal updo from behind, pinned with pearl detailing" width="825" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="11" aria-label="Open image 11 of 15">
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="16" aria-label="Open image 16 of 22">
         <picture>
           <source srcset="assets/img/work/work-11.webp" type="image/webp">
           <img src="assets/img/work/work-11.jpg" alt="Soft glam with a warm neutral eye and gold hoop earrings" width="825" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="12" aria-label="Open image 12 of 15">
+      <button class="shot" type="button" data-cat="makeup beforeafter" data-lightbox="17" aria-label="Open image 17 of 22">
+        <picture>
+          <source srcset="assets/img/work/ba-03.webp" type="image/webp">
+          <img src="assets/img/work/ba-03.jpg" alt="Before and after — a fresh, glowing look with soft waves" width="1200" height="1075" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__badge">Before &amp; After</span>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="18" aria-label="Open image 18 of 22">
         <picture>
           <source srcset="assets/img/work/work-12.webp" type="image/webp">
           <img src="assets/img/work/work-12.jpg" alt="Client outdoors with long natural waves and fresh, light makeup" width="825" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="13" aria-label="Open image 13 of 15">
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="19" aria-label="Open image 19 of 22">
         <picture>
           <source srcset="assets/img/work/work-13.webp" type="image/webp">
           <img src="assets/img/work/work-13.jpg" alt="Editorial look — deep eye makeup with a dark polo neck" width="565" height="1100" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="14" aria-label="Open image 14 of 15">
+      <button class="shot" type="button" data-cat="makeup beforeafter" data-lightbox="20" aria-label="Open image 20 of 22">
+        <picture>
+          <source srcset="assets/img/work/ba-04.webp" type="image/webp">
+          <img src="assets/img/work/ba-04.jpg" alt="Before and after — a sculpted, camera-ready finish" width="1200" height="1081" loading="lazy" decoding="async">
+        </picture>
+        <span class="shot__badge">Before &amp; After</span>
+        <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
+      </button>
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="21" aria-label="Open image 21 of 22">
         <picture>
           <source srcset="assets/img/work/work-14.webp" type="image/webp">
           <img src="assets/img/work/work-14.jpg" alt="Bride in white satin with a soft shimmer eye, eyes closed" width="480" height="962" loading="lazy" decoding="async">
         </picture>
         <span class="shot__zoom" aria-hidden="true"><svg><use href="#i-expand"/></svg></span>
       </button>
-      <button class="shot" type="button" data-lightbox="15" aria-label="Open image 15 of 15">
+      <button class="shot" type="button" data-cat="makeup" data-lightbox="22" aria-label="Open image 22 of 22">
         <picture>
           <source srcset="assets/img/work/work-15.webp" type="image/webp">
           <img src="assets/img/work/work-15.jpg" alt="A collage of Triple C Makeup Artistry looks" width="1080" height="1080" loading="lazy" decoding="async">

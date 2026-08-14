@@ -64,8 +64,38 @@
      get stuck, and revealed nodes drop out of the list.
      --------------------------------------------------------- */
   (function reveal() {
-    // stagger the gallery down each masonry column
-    $$('.shot').forEach(function (el, i) { el.style.setProperty('--d', (i % 4) * 0.07 + 's'); });
+    /* Gallery tiles swing in on a hinge. Which edge they hinge from is decided by
+       where the tile actually sits on screen, so the left side of the grid turns in
+       from the left and the right side from the right — measured rather than derived
+       from DOM order, because CSS columns reflow the order at every breakpoint. */
+    var shots = $$('.shot');
+    var grid = $('[data-gallery]');
+
+    function setHinges() {
+      if (!grid || !shots.length) return;
+      /* Measure with the turn transform switched off — getBoundingClientRect reports
+         the *transformed* box, and the tiles start rotated, so measuring as-is puts
+         every hinge on the same side. */
+      grid.classList.add('is-measuring');
+      var g = grid.getBoundingClientRect();
+      var mid = g.left + g.width / 2;
+      var boxes = shots.map(function (el) { return el.getBoundingClientRect(); });
+      grid.classList.remove('is-measuring');
+
+      boxes.forEach(function (r, i) {
+        var fromLeft = (r.left + r.width / 2) < mid;
+        shots[i].style.setProperty('--hinge', fromLeft ? 'left' : 'right');
+        shots[i].style.setProperty('--turn', fromLeft ? '-62deg' : '62deg');
+        shots[i].style.setProperty('--d', (i % 3) * 0.09 + 's');
+      });
+    }
+
+    setHinges();
+    window.addEventListener('load', setHinges);
+    window.addEventListener('resize', function () {
+      // columns reflow on resize; only tiles still waiting to turn need re-hinging
+      if (shots.some(function (el) { return !el.classList.contains('is-in'); })) setHinges();
+    }, { passive: true });
 
     var pending = $$('[data-reveal], [data-split], .shot');
     if (reduced) {
@@ -400,6 +430,31 @@
   })();
 
   /* ---------------------------------------------------------
+     Look book filters
+     --------------------------------------------------------- */
+  (function filters() {
+    var bar = $('[data-filters]');
+    if (!bar) return;
+    var buttons = $$('.filters__b', bar);
+    var shots = $$('.shot');
+
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var want = b.getAttribute('data-filter');
+        buttons.forEach(function (o) { o.classList.toggle('is-on', o === b); });
+
+        shots.forEach(function (s) {
+          var cats = (s.getAttribute('data-cat') || '').split(' ');
+          var show = want === 'all' || cats.indexOf(want) !== -1;
+          s.classList.toggle('is-hidden', !show);
+          // a tile revealed while hidden would pop in flat; re-arm it
+          if (show && !s.classList.contains('is-in')) s.classList.add('is-in');
+        });
+      });
+    });
+  })();
+
+  /* ---------------------------------------------------------
      Look book lightbox
      --------------------------------------------------------- */
   (function lightbox() {
@@ -419,6 +474,15 @@
       return { jpg: img.getAttribute('src'), webp: webp ? webp.getAttribute('srcset') : null, alt: img.alt };
     });
 
+    /* The viewer walks whatever the active filter is showing, not all 22 —
+       arrowing into a photo the visitor has filtered out would be confusing. */
+    var active = [];
+    function refreshActive() {
+      active = [];
+      shots.forEach(function (s, i) { if (!s.classList.contains('is-hidden')) active.push(i); });
+      if (!active.length) active = shots.map(function (_, i) { return i; });
+    }
+
     /* Feature-test webp directly rather than sniffing a thumbnail's currentSrc —
        the gallery is lazy-loaded, so a thumbnail may not have resolved yet and we
        would cache the wrong answer for the rest of the session. */
@@ -430,9 +494,10 @@
 
     function pick(s) { return (useWebp && s.webp) ? s.webp : s.jpg; }
 
-    function show(i) {
-      index = (i + slides.length) % slides.length;
-      var s = slides[index];
+    // `pos` is a position within the active (visible) set, not a slide index
+    function show(pos) {
+      index = (pos + active.length) % active.length;
+      var s = slides[active[index]];
       box.classList.remove('is-ready');
       var pre = new Image();
       pre.onload = pre.onerror = function () { box.classList.add('is-ready'); };
@@ -440,22 +505,24 @@
       imgEl.src = pick(s);
       imgEl.alt = s.alt;
       pre.src = imgEl.src;
-      countEl.textContent = (index + 1) + ' / ' + slides.length;
+      countEl.textContent = (index + 1) + ' / ' + active.length;
       altEl.textContent = s.alt;
       // warm the neighbours so arrow-keying feels instant
       [index + 1, index - 1].forEach(function (n) {
         var q = new Image();
-        q.src = pick(slides[(n + slides.length) % slides.length]);
+        q.src = pick(slides[active[(n + active.length) % active.length]]);
       });
     }
 
-    function open(i, trigger) {
+    function open(slideIndex, trigger) {
       opener = trigger || null;
+      refreshActive();
+      var pos = active.indexOf(slideIndex);
       box.hidden = false;
       void box.offsetWidth;
       box.classList.add('is-open');
       doc.body.classList.add('is-locked');
-      show(i);
+      show(pos < 0 ? 0 : pos);
       $('[data-lb-close]', box).focus();
     }
 

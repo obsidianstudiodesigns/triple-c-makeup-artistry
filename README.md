@@ -33,8 +33,11 @@ assets/js/legal.js          small companion script for the legal pages
 assets/fonts/               woff2 files — no third-party font requests
 assets/video/               hero clips (wide + portrait, mp4 + webm)
 assets/img/                 logo, posters, flyer, favicon
-assets/img/work/            the 15 client photos, jpg + webp
-Log book/                   original client photos, untouched
+assets/img/work/            look book photos (client work + hair + before/after)
+assets/img/shop/            workshop collage photos
+Log book/, Workshops/,      original client photos, untouched
+Hair/, Makeup/,
+Our Story.jpeg
 FLyer.jpg, logo.jpg,        original brand files, untouched
 Landing page*.png,
 Landing page video.mp4
@@ -122,8 +125,9 @@ remove the `e.preventDefault()` in the submit handler in `main.js`.
 
 ## The look book
 
-The 15 photos in `assets/img/work/` are the client's real work, from the `Log book`
-folder. They're EXIF-rotated, resized to 1100px on the long edge and shipped as both
+The 22 photos in `assets/img/work/` are the client's real work — the `Log book`
+folder plus the `Hair` and `Makeup` sets. The `Makeup` ones are before/after diptychs
+and carry a badge; the filter bar above the grid is built from those same categories. They're EXIF-rotated, resized to 1100px on the long edge and shipped as both
 webp and jpg. One of them arrived letterboxed with solid black bars from a phone export;
 those are detected and trimmed by row brightness rather than by a hardcoded crop, so the
 same script survives the next batch.
@@ -131,7 +135,15 @@ same script survives the next batch.
 The grid is CSS multi-column masonry. The photos are a mix of portrait, landscape and
 square, and columns let every one keep its true aspect ratio instead of being cropped
 into a uniform tile. Clicking opens a lightbox with keyboard nav (arrows, Escape), swipe
-on touch, focus trapping and neighbour preloading.
+on touch, focus trapping and neighbour preloading. The viewer walks the *filtered* set,
+not all 22 — arrowing into a photo the visitor has filtered out would be confusing.
+
+Tiles turn in on scroll: each one hinges from its outer edge and swings from 62° to
+flat. Which edge it hinges from is measured, not derived from DOM order, because CSS
+columns reflow that order at every breakpoint. The measurement happens with the
+transform temporarily switched off (`.gallery.is-measuring`) — `getBoundingClientRect`
+reports the *transformed* box, and the tiles start rotated, so measuring them as-is
+puts every hinge on the same side.
 
 The lightbox picks webp via a **canvas feature test**, not by reading a thumbnail's
 `currentSrc`. The gallery is lazy-loaded, so a thumbnail may not have resolved when the
