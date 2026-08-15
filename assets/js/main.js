@@ -468,10 +468,16 @@
     var opener = null;
     var index = 0;
 
+    /* The grid shows an evenly-cropped 4:5 tile; the viewer opens the uncropped
+       original, so nothing is lost to the crop once you click through. */
     var slides = shots.map(function (s) {
       var img = $('img', s);
       var webp = $('source', s);
-      return { jpg: img.getAttribute('src'), webp: webp ? webp.getAttribute('srcset') : null, alt: img.alt };
+      return {
+        jpg: s.getAttribute('data-full-jpg') || img.getAttribute('src'),
+        webp: s.getAttribute('data-full-webp') || (webp ? webp.getAttribute('srcset') : null),
+        alt: img.alt
+      };
     });
 
     /* The viewer walks whatever the active filter is showing, not all 22 —

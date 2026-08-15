@@ -132,11 +132,25 @@ webp and jpg. One of them arrived letterboxed with solid black bars from a phone
 those are detected and trimmed by row brightness rather than by a hardcoded crop, so the
 same script survives the next batch.
 
-The grid is CSS multi-column masonry. The photos are a mix of portrait, landscape and
-square, and columns let every one keep its true aspect ratio instead of being cropped
-into a uniform tile. Clicking opens a lightbox with keyboard nav (arrows, Escape), swipe
-on touch, focus trapping and neighbour preloading. The viewer walks the *filtered* set,
-not all 22 — arrowing into a photo the visitor has filtered out would be confusing.
+The grid is an even 4:5 grid — four columns, three on tablets, two on phones — so it
+reads as a tidy block rather than a ragged masonry.
+
+Each tile is cropped **when the assets are built**, not by `object-fit` in the browser.
+The sources run from 0.50 to 1.33 in aspect ratio, so a blind CSS crop would have taken
+half the height off the tallest ones. Building the crop lets the window be chosen per
+image: portraits are anchored near the top so heads and faces survive, landscapes are
+centred. The before/after diptychs are never cropped hard — losing 29% of their width
+would clip a face out of the pair — so they sit whole on a blush card at the tile ratio,
+which also reads as a deliberate "before & after" treatment.
+
+Every tile therefore has a companion `-full` file: the grid shows the crop, the viewer
+opens the uncropped original, so nothing is actually lost. Clicking opens a lightbox with
+keyboard nav (arrows, Escape), swipe on touch, focus trapping and neighbour preloading.
+The viewer walks the *filtered* set, not all 22 — arrowing into a photo the visitor has
+filtered out would be confusing.
+
+Regenerate tiles and fulls together; they are produced by the same pass so the crop and
+the original never drift apart.
 
 Tiles turn in on scroll: each one hinges from its outer edge and swings from 62° to
 flat. Which edge it hinges from is measured, not derived from DOM order, because CSS
