@@ -271,7 +271,9 @@ strong{ font-weight:500; color:var(--plum); }
 .nav__logo{ flex:none; display:block; }
 .nav__logo picture{ display:block; }
 .nav__logo img{
-  width:auto; height:clamp(34px,4.2vw,48px);
+  /* the mark is a 4.36:1 lockup, so height drives a fair bit of width —
+     the floor keeps TRIPLE C legible on phones without crowding the burger */
+  width:auto; height:clamp(38px,4.2vw,48px);
   transition:height .45s var(--ease), filter .4s;
 }
 .nav.is-stuck .nav__logo img{ height:clamp(30px,3.4vw,38px); }

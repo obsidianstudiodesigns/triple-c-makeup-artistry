@@ -58,6 +58,32 @@ Colour and type were sampled directly from the logo and flyer.
 | `--rose` / `--blush` | `#C68F86` / `#E4BBB4` | flyer icon circles, petals |
 | `--cream` / `--paper` | `#FCF4F2` / `#FEF8F6` | flyer background wash |
 
+## The logo
+
+`New Logo.jpeg` is the brand's square card — a framed panel carrying a strapline, the
+CCC monogram, the wordmark and a tagline. It is built for print and social, and at a
+48px header height none of that micro-type survives. So the site uses two derivations
+of it rather than the card itself:
+
+- **`logo.png` / `logo.webp`** — a horizontal header lockup assembled from the card's
+  own monogram and wordmark (4.36:1). Nothing is redrawn; the elements are lifted off
+  the panel and set side by side, which is the usual primary/horizontal lockup pair.
+- **`logo-badge.jpg` / `.webp`** — the whole card, border trimmed, inscribed in a circle
+  on its own paper colour for the Our Story roundel. Nothing is cropped; only paper
+  meets the circle's edge.
+- **`logo-card.jpg` / `.webp`** — the square card, used for the Apple touch icon. The
+  wide lockup would be wrong as a home-screen icon.
+
+Lifting the ink off the panel is a luminance **and** saturation key: the black
+letterforms come out on darkness, but the rose-gold C is a light mid-tone (~0.69) that
+luminance alone leaves half transparent, so saturation carries it. Thresholds are taken
+from the card's own histogram — the paper sits at ~0.85 luminance / ~0.13 saturation —
+and the alpha floor is set at 0.30 because the monogram's drop shadow otherwise keys as
+a faint grey rectangle around the mark. Edge pixels are unpremultiplied against the
+measured paper beige, not white, or they pick up a pale halo on the site's cooler cream.
+
+Regenerate with the script noted in the commit history if the card is ever reissued.
+
 Type: **Cormorant Garamond** (display), **Jost** (UI/body — closest free match to the
 logo's Century Gothic feel), **Parisienne** (script accents, echoing the logo).
 
