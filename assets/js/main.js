@@ -69,24 +69,23 @@
        from the left and the right side from the right — measured rather than derived
        from DOM order, because CSS columns reflow the order at every breakpoint. */
     var shots = $$('.shot');
-    var grid = $('[data-gallery]');
 
     function setHinges() {
-      if (!grid || !shots.length) return;
-      /* Measure with the turn transform switched off — getBoundingClientRect reports
-         the *transformed* box, and the tiles start rotated, so measuring as-is puts
-         every hinge on the same side. */
-      grid.classList.add('is-measuring');
-      var g = grid.getBoundingClientRect();
-      var mid = g.left + g.width / 2;
+      if (!shots.length) return;
+      /* Measure with the turn transform switched off — getBoundingClientRect
+         reports the *transformed* box, and the panels start rotated, so
+         measuring as-is puts every hinge on the same side. */
+      doc.body.classList.add('is-measuring');
       var boxes = shots.map(function (el) { return el.getBoundingClientRect(); });
-      grid.classList.remove('is-measuring');
+      doc.body.classList.remove('is-measuring');
 
+      var mid = (window.innerWidth || 1) / 2;
       boxes.forEach(function (r, i) {
-        var fromLeft = (r.left + r.width / 2) < mid;
+        // a panel that spans the middle (a lone full-width poster) hinges left
+        var fromLeft = (r.left + r.width / 2) <= mid;
         shots[i].style.setProperty('--hinge', fromLeft ? 'left' : 'right');
-        shots[i].style.setProperty('--turn', fromLeft ? '-62deg' : '62deg');
-        shots[i].style.setProperty('--d', (i % 3) * 0.09 + 's');
+        shots[i].style.setProperty('--turn', fromLeft ? '-46deg' : '46deg');
+        shots[i].style.setProperty('--d', (i % 2) * 0.1 + 's');
       });
     }
 
@@ -430,31 +429,6 @@
   })();
 
   /* ---------------------------------------------------------
-     Look book filters
-     --------------------------------------------------------- */
-  (function filters() {
-    var bar = $('[data-filters]');
-    if (!bar) return;
-    var buttons = $$('.filters__b', bar);
-    var shots = $$('.shot');
-
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () {
-        var want = b.getAttribute('data-filter');
-        buttons.forEach(function (o) { o.classList.toggle('is-on', o === b); });
-
-        shots.forEach(function (s) {
-          var cats = (s.getAttribute('data-cat') || '').split(' ');
-          var show = want === 'all' || cats.indexOf(want) !== -1;
-          s.classList.toggle('is-hidden', !show);
-          // a tile revealed while hidden would pop in flat; re-arm it
-          if (show && !s.classList.contains('is-in')) s.classList.add('is-in');
-        });
-      });
-    });
-  })();
-
-  /* ---------------------------------------------------------
      Look book lightbox
      --------------------------------------------------------- */
   (function lightbox() {
@@ -480,14 +454,8 @@
       };
     });
 
-    /* The viewer walks whatever the active filter is showing, not all 22 —
-       arrowing into a photo the visitor has filtered out would be confusing. */
-    var active = [];
-    function refreshActive() {
-      active = [];
-      shots.forEach(function (s, i) { if (!s.classList.contains('is-hidden')) active.push(i); });
-      if (!active.length) active = shots.map(function (_, i) { return i; });
-    }
+    var active = shots.map(function (_, i) { return i; });
+    function refreshActive() { }
 
     /* Feature-test webp directly rather than sniffing a thumbnail's currentSrc —
        the gallery is lazy-loaded, so a thumbnail may not have resolved yet and we

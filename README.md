@@ -149,45 +149,28 @@ remove the `e.preventDefault()` in the submit handler in `main.js`.
 
 ---
 
-## The look book
+## The look book and workshops
 
-The 22 photos in `assets/img/work/` are the client's real work — the `Log book`
-folder plus the `Hair` and `Makeup` sets. The `Makeup` ones are before/after diptychs
-and carry a badge; the filter bar above the grid is built from those same categories. They're EXIF-rotated, resized to 1100px on the long edge and shipped as both
-webp and jpg. One of them arrived letterboxed with solid black bars from a phone export;
-those are detected and trimmed by row brightness rather than by a hardcoded crop, so the
-same script survives the next batch.
+Both sections now show the client's own branded collages rather than a grid of
+individual photos — `hair.jpeg`, `makeup.jpeg` and `workshop.jpeg`, which arrive as
+finished 1254px squares. They are not cropped or recomposed, only re-encoded and paired
+with a webp, because each is a designed piece with its own logo lockup and framing.
 
-The grid is an even 4:5 grid — four columns, three on tablets, two on phones — so it
-reads as a tidy block rather than a ragged masonry.
+They are shown deliberately large: the workshop poster up to 860px, the two look book
+collages side by side at ~570px on desktop and full width on phones. All three enlarge
+to full resolution on click, which matters most for the workshop poster — it carries a
+price card in small print.
 
-Each tile is cropped **when the assets are built**, not by `object-fit` in the browser.
-The sources run from 0.50 to 1.33 in aspect ratio, so a blind CSS crop would have taken
-half the height off the tallest ones. Building the crop lets the window be chosen per
-image: portraits are anchored near the top so heads and faces survive, landscapes are
-centred. The before/after diptychs are never cropped hard — losing 29% of their width
-would clip a face out of the pair — so they sit whole on a blush card at the tile ratio,
-which also reads as a deliberate "before & after" treatment.
+**The workshop poster's text is not on the page as text.** The price, what's included
+and the Sunward Park location live only inside the image, which was a deliberate choice.
+Screen readers and search engines cannot read any of it, so if the workshops should be
+findable on those terms, that copy needs adding to the section as real text. The alt
+text describes the image but does not restate the price.
 
-Every tile therefore has a companion `-full` file: the grid shows the crop, the viewer
-opens the uncropped original, so nothing is actually lost. Clicking opens a lightbox with
-keyboard nav (arrows, Escape), swipe on touch, focus trapping and neighbour preloading.
-The viewer walks the *filtered* set, not all 22 — arrowing into a photo the visitor has
-filtered out would be confusing.
-
-Regenerate tiles and fulls together; they are produced by the same pass so the crop and
-the original never drift apart.
-
-Tiles turn in on scroll: each one hinges from its outer edge and swings from 62° to
-flat. Which edge it hinges from is measured, not derived from DOM order, because CSS
-columns reflow that order at every breakpoint. The measurement happens with the
-transform temporarily switched off (`.gallery.is-measuring`) — `getBoundingClientRect`
-reports the *transformed* box, and the tiles start rotated, so measuring them as-is
-puts every hinge on the same side.
-
-The lightbox picks webp via a **canvas feature test**, not by reading a thumbnail's
-`currentSrc`. The gallery is lazy-loaded, so a thumbnail may not have resolved when the
-first image opens — sniffing it cached the wrong answer for the whole session.
+The previous assets are still in the repo but no longer referenced: `assets/img/work/`
+(the 22-photo grid, tiles and full-size pairs) and `assets/img/shop/` (the six-image
+workshop collage). They are left in place so the grid can be restored without
+regenerating anything — delete them if you're sure.
 
 ## Legal pages
 
